@@ -2,7 +2,9 @@
 
 Verify restored row counts and run a read probe before declaring a recovery drill successful.
 
-Reliability and delivery · framework · 0.1.1
+Reliability and delivery · framework · 0.1.2
+
+Framework bird: Smew drake.
 
 ## Drive the workflow
 
@@ -31,10 +33,10 @@ blyxc native-run main.blyx -- restore 7 count 7 good 0
 ## Try the published project
 
 ```sh
-nest demo restore_drill@0.1.1
+nest demo restore_drill@0.1.2
 blyxc native-run restore_drill-demo/main.blyx
 ```
 
-Install with `nest add restore_drill@0.1.1` and import `vendor::restore_drill::restore_drill`.
+Install with `nest add restore_drill@0.1.2` and import `vendor::restore_drill::restore_drill`.
 
 Maintained by Rahul Chaube. [Blyx](https://www.blyx-lang.space) · [GitHub](https://github.com/Rahulchaube1) · [LinkedIn](https://www.linkedin.com/in/rahulchaube1) · [Sponsor](https://github.com/sponsors/Rahulchaube1)

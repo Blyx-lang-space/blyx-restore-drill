@@ -2,7 +2,7 @@
   "name": "blyx-restore-drill",
   "displayName": "Restore Drill for Blyx",
   "publisher": "RahulChaube",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Verify restored row counts and run a read probe before declaring a recovery drill successful.",
   "license": "MIT",
   "engines": {
