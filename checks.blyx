@@ -1,0 +1,30 @@
+use std::cli;
+use vendor::restore_drill::restore_drill;
+
+fn main() {
+    let mut state = restore_drill_start();
+    state = restore_drill_step(state, "restore", 7.0);
+    println!(restore_drill_command(state));
+    state = restore_drill_step(state, "count", 7.0);
+    println!(restore_drill_command(state));
+    state = restore_drill_step(state, "good", 0.0);
+    println!(restore_drill_command(state));
+    println!(len(restore_drill_step([], "bad", 0.0)));
+    println!(restore_drill_command(restore_drill_step(restore_drill_start(), "unrecognized", 0.0)));
+    println!(len(restore_drill_replay(args_new(), [1])));
+    let mut events = args_new();
+    events = args_push(events, "restore");
+    events = args_push(events, "count");
+    events = args_push(events, "good");
+    println!(restore_drill_command(restore_drill_replay(events, [7, 7, 0])));
+    let branch_0 = restore_drill_step([0, 0, 0], "restore", 0.0);
+    println!(at(branch_0, 0) == 1.0 && at(branch_0, 1) == 0.0 && restore_drill_command(branch_0) == "load_snapshot");
+    let branch_1 = restore_drill_step([1, 0, 0], "count", 1.0);
+    println!(at(branch_1, 0) == 2.0 && at(branch_1, 1) == 1.0 && restore_drill_command(branch_1) == "report_count_mismatch");
+    let branch_2 = restore_drill_step([1, 0, 0], "count", 0.0);
+    println!(at(branch_2, 0) == 3.0 && at(branch_2, 1) == 0.0 && restore_drill_command(branch_2) == "run_read_probe");
+    let branch_3 = restore_drill_step([3, 0, 0], "bad", 0.0);
+    println!(at(branch_3, 0) == 2.0 && at(branch_3, 1) == 0.0 && restore_drill_command(branch_3) == "report_probe_failure");
+    let branch_4 = restore_drill_step([3, 0, 0], "good", 0.0);
+    println!(at(branch_4, 0) == 4.0 && at(branch_4, 1) == 0.0 && restore_drill_command(branch_4) == "record_recovery");
+}

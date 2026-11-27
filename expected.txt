@@ -1,0 +1,3 @@
+load_snapshot
+run_read_probe
+record_recovery

@@ -1,0 +1,27 @@
+{
+  "restore_drill_start": {
+    "prefix": "restore_drill_start",
+    "body": "restore_drill_start()",
+    "description": "Restore Drill \u00b7 Verify restored row counts and run a read probe before declaring a recovery drill successful."
+  },
+  "restore_drill_step": {
+    "prefix": "restore_drill_step",
+    "body": "restore_drill_step(${1:snapshot}, ${2:event}, ${3:value})",
+    "description": "Restore Drill \u00b7 Verify restored row counts and run a read probe before declaring a recovery drill successful."
+  },
+  "restore_drill_command": {
+    "prefix": "restore_drill_command",
+    "body": "restore_drill_command(${1:snapshot})",
+    "description": "Restore Drill \u00b7 Verify restored row counts and run a read probe before declaring a recovery drill successful."
+  },
+  "restore_drill_replay": {
+    "prefix": "restore_drill_replay",
+    "body": "restore_drill_replay(${1:events}, ${2:values})",
+    "description": "Restore Drill \u00b7 Verify restored row counts and run a read probe before declaring a recovery drill successful."
+  },
+  "Import restore_drill": {
+    "prefix": "use_restore_drill",
+    "body": "use vendor::restore_drill::restore_drill;",
+    "description": "Import the installed Restore Drill module"
+  }
+}
