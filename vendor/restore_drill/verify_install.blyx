@@ -1,0 +1,14 @@
+use std::cli;
+use std::text;
+use verification;
+
+fn main() {
+    let failed = restore_drill_verify_install();
+    if failed != 0 {
+        stderr_line("restore_drill: installation check failed");
+        stderr_line(int_text(failed));
+        stderr_line(restore_drill_check_name(failed));
+        process_exit(1);
+    }
+    println!("restore_drill: installation checks passed");
+}
