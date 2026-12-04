@@ -1,0 +1,16 @@
+use std::cli;
+use window;
+use restore_drill;
+
+fn main() {
+    let initial = restore_drill_cursor();
+    let first = restore_drill_replay_window(initial, 0, args_push(args_new(), "restore"), [7.0]);
+    let remaining = args_push(args_push(args_push(args_new(), "restore"), "count"), "good");
+    let values = [7.0, 7.0, 0.0];
+    let finished = restore_drill_replay_window(first, 0, remaining, values);
+    let repeated = restore_drill_replay_window(finished, 0, remaining, values);
+    println!(at(first, 1));
+    println!(at(finished, 1));
+    println!(at(repeated, 1));
+    println!(restore_drill_command([at(repeated, 2), at(repeated, 3), at(repeated, 4)]));
+}
